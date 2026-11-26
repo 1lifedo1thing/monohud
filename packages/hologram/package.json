@@ -1,0 +1,22 @@
+{
+  "name": "@monohud/hologram",
+  "version": "0.1.0",
+  "description": "Procedural wireframe models and a Canvas 2D hologram renderer",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": ["dist", "skills", "scripts/pack_skill.py"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./gallery": { "types": "./skills/hologram-modeler/scripts/gallery.d.mts", "import": "./skills/hologram-modeler/scripts/gallery.mjs" },
+    "./react": { "types": "./dist/react.d.ts", "default": "./dist/react.js" }
+  },
+  "bin": { "hologram-preview": "./skills/hologram-modeler/scripts/preview.mjs" },
+  "scripts": { "build": "tsdown && node scripts/build-gallery.mjs" },
+  "peerDependencies": { "react": "^18 || ^19" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "devDependencies": { "@types/react": "^19.0.0", "esbuild": "0.28.2", "react": "^19.0.0", "react-dom": "^19.0.0", "tsdown": "^0.15.0", "typescript": "^5.9.0" },
+  "publishConfig": { "access": "public" }
+}

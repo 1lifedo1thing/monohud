@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe hologram preview</title>
+<style>
+  :root { color-scheme: dark; font-family: ui-monospace, monospace; background: #080808; color: #ededed; }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; }
+  main { width: min(94vw, 760px); }
+  canvas { display: block; width: 100%; height: min(65svh, 460px); }
+  footer { display: flex; align-items: center; gap: 1rem; padding: .8rem 0; border-top: 1px solid #393939; }
+  input { flex: 1; min-width: 0; accent-color: #ededed; }
+  button { color: inherit; background: transparent; border: 1px solid #777777; padding: .45rem 1rem; font: inherit; }
+</style>
+<main>
+  <canvas role="img" aria-label="Rotating three-dimensional wireframe model"></canvas>
+  <footer><button type="button">Pause</button><label for="angle">Rotation</label><input id="angle" type="range" min="0" max="360" step="0.1" value="0"></footer>
+</main>
+<script type="module">
+import { drawHologram, HOLOGRAM_TURN_MS } from 'data:text/javascript;base64,CORE_MODULE_BASE64';
+const model = MODEL_JSON;
+const canvas = document.querySelector('canvas');
+const context = canvas.getContext('2d');
+const angle = document.querySelector('#angle');
+const button = document.querySelector('button');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let moving = !reduced.matches;
+let time = 0;
+let age = moving ? 0 : 1000;
+let last = 0;
+let frame = 0;
+
+function draw(now) {
+  frame = 0;
+  if (moving && last) {
+    time += now - last;
+    age += now - last;
+  }
+  last = now;
+  button.textContent = moving ? 'Pause' : 'Play';
+  if (moving) angle.value = (time % HOLOGRAM_TURN_MS) / HOLOGRAM_TURN_MS * 360;
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+  }
+  context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  drawHologram(context, width, height, time, { model, age, integrity: 1, color: '#ededed', damageColor: '#ededed' });
+  if (moving && !document.hidden) frame = requestAnimationFrame(draw);
+}
+
+function refresh() {
+  cancelAnimationFrame(frame);
+  last = 0;
+  draw(performance.now());
+}
+button.onclick = () => { moving = !moving; age = Math.max(age, 900); refresh(); };
+angle.oninput = () => {
+  moving = false;
+  age = 1000;
+  time = Number(angle.value) / 360 * HOLOGRAM_TURN_MS;
+  refresh();
+};
+reduced.onchange = () => { moving = !reduced.matches; age = 1000; refresh(); };
+document.addEventListener('visibilitychange', refresh);
+new ResizeObserver(refresh).observe(canvas);
+refresh();
+</script>
+</html>

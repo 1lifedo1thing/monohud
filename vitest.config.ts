@@ -8,6 +8,7 @@ export default defineConfig({
     alias: {
       '@monohud/tokens': src('./packages/tokens/src/index.ts'),
       '@monohud/fx': src('./packages/fx/src/index.ts'),
+      '@monohud/hologram': src('./packages/hologram/src/index.ts'),
     },
   },
   test: {

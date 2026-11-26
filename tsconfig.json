@@ -15,6 +15,7 @@
     "paths": {
       "@monohud/tokens": ["packages/tokens/src/index.ts"],
       "@monohud/fx": ["packages/fx/src/index.ts"],
+      "@monohud/hologram": ["packages/hologram/src/index.ts"],
       "@monohud/react": ["packages/react/src/index.ts"]
     }
   },

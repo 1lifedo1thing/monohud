@@ -11,6 +11,7 @@ export default defineConfig({
     alias: {
       '@monohud/css': src('../../packages/css/src/index.css'),
       '@monohud/fx': src('../../packages/fx/src/index.ts'),
+      '@monohud/hologram': src('../../packages/hologram/src/index.ts'),
       '@monohud/react': src('../../packages/react/src/index.ts'),
       '@monohud/tokens': src('../../packages/tokens/src/index.ts'),
     },

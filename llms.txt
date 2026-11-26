@@ -136,7 +136,7 @@ Each accepts the props of its root element (`div` unless noted).
 - `Cockpit`: gives `Wing` children depth and a slight lean towards the pointer.
 - `Wing`: `side: 'left' | 'right'`.
 - `TacticalVolume`: stalk radar in perspective. `contacts` are `Radar` contacts plus `elevation?` (-1 below to 1 above the plane), `label`, `range?`, `selected?` (contact id carrying the reticle), `locked?`, `shot?` (change the value to draw a beam to the selected contact), `onSelect?`, `defaultView?: 'tilted' | 'top'` = `'tilted'`. Drag or arrow keys orbit the view.
-- `Hologram` (`canvas`): `model: 'corvette' | 'frigate' | 'freighter' | 'swarm' | { vertices: [x, y, z][], edges: [a, b][] }`, `label`, `integrity?` = 1 (lower breaks up the hull in danger colour).
+- `Hologram` (`canvas`): `model: 'corvette' | 'frigate' | 'freighter' | 'swarm' | { vertices: [x, y, z][], edges: [a, b][] }`, `label`, `integrity?` = 1 (lower breaks up the hull in danger colour), `time?` in milliseconds for a fully revealed, controlled frame, and `fit="contain"` to include the projector base.
 - `Tape`: moving-scale instrument. `value`, `label`, `span?` = 90, `step?` = 5, `major?` = 6, `wrap?` (for example 360 for a compass), `vertical?`, `format?: (value) => string`.
 
 ```tsx

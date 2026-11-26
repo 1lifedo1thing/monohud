@@ -15,5 +15,6 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
-  "scripts": { "build": "tsdown src/index.ts --dts --format esm --out-dir dist --no-fixed-extension" }
+  "scripts": { "build": "tsdown src/index.ts --dts --format esm --out-dir dist --no-fixed-extension" },
+  "dependencies": { "@monohud/hologram": "workspace:*" }
 }

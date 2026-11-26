@@ -1,0 +1,963 @@
+[
+  {
+    "id": "SHRIKE",
+    "name": "Shrike",
+    "role": "Variable-sweep interceptor",
+    "feature": "Twin recessed intakes flank the tandem canopy. The flaperons drop as the wings spread, then fold flush before the wings sweep back around their exposed bearings.",
+    "landmarks": [
+      [
+        "Starboard wingtip",
+        [
+          1.177,
+          0.12,
+          -0.286
+        ]
+      ],
+      [
+        "Engine core",
+        [
+          -0.174,
+          -0.001,
+          -0.927
+        ]
+      ]
+    ],
+    "model": "models/SHRIKE.json",
+    "study": {
+      "title": "Shrike",
+      "description": "Twin recessed intakes flank the tandem canopy. The flaperons drop as the wings spread, then fold flush before the wings sweep back around their exposed bearings.",
+      "control": "Wing sweep",
+      "initial": 0.28,
+      "stops": [
+        [
+          0,
+          "Cruise"
+        ],
+        [
+          0.28,
+          "Wings spread"
+        ],
+        [
+          0.58,
+          "Accelerate"
+        ],
+        [
+          0.82,
+          "Full sweep"
+        ],
+        [
+          1,
+          "Trimmed"
+        ]
+      ],
+      "views": [
+        {
+          "label": "Flight camera",
+          "angle": 139,
+          "elevation": 26,
+          "trace": [
+            "Starboard wingtip",
+            735
+          ],
+          "lights": [
+            {
+              "vertex": 243,
+              "tail": [
+                0,
+                0,
+                -0.77
+              ],
+              "aperture": [
+                0.074,
+                0.074
+              ],
+              "keys": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  0.26,
+                  0.42
+                ],
+                [
+                  0.58,
+                  0.9
+                ],
+                [
+                  0.78,
+                  1
+                ],
+                [
+                  1,
+                  0.74
+                ]
+              ]
+            },
+            {
+              "vertex": 464,
+              "tail": [
+                0,
+                0,
+                -0.77
+              ],
+              "aperture": [
+                0.074,
+                0.074
+              ],
+              "keys": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  0.26,
+                  0.42
+                ],
+                [
+                  0.58,
+                  0.9
+                ],
+                [
+                  0.78,
+                  1
+                ],
+                [
+                  1,
+                  0.74
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Dorsal projection",
+          "angle": 0,
+          "elevation": 90,
+          "projection": "top",
+          "trace": [
+            "Starboard wingtip",
+            735
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "SPECTRE",
+    "name": "Spectre",
+    "role": "Tailless night fighter",
+    "feature": "The outer wings unlatch and split into four blades. The upper pair rises first, exposing the hinge shafts and stays before the lower pair folds down.",
+    "landmarks": [
+      [
+        "Starboard upper tip",
+        [
+          1.14,
+          0.01,
+          -0.585
+        ]
+      ],
+      [
+        "Engine core",
+        [
+          -0.168,
+          0.008,
+          -0.685
+        ]
+      ]
+    ],
+    "model": "models/SPECTRE.json",
+    "study": {
+      "title": "Spectre",
+      "description": "The outer wings unlatch and split into four blades. The upper pair rises first, exposing the hinge shafts and stays before the lower pair folds down.",
+      "control": "Wing deployment",
+      "initial": 0.58,
+      "stops": [
+        [
+          0,
+          "Glide"
+        ],
+        [
+          0.32,
+          "Upper wings"
+        ],
+        [
+          0.58,
+          "Split brake"
+        ],
+        [
+          0.8,
+          "Bank trim"
+        ],
+        [
+          1,
+          "Resealed"
+        ]
+      ],
+      "views": [
+        {
+          "label": "Flight camera",
+          "angle": 148,
+          "elevation": 22,
+          "trace": [
+            "Starboard upper tip",
+            633
+          ],
+          "lights": [
+            {
+              "vertex": 485,
+              "tail": [
+                0,
+                0,
+                -0.68
+              ],
+              "aperture": [
+                0.082,
+                0.022
+              ],
+              "keys": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  0.26,
+                  0.42
+                ],
+                [
+                  0.58,
+                  0.9
+                ],
+                [
+                  0.78,
+                  1
+                ],
+                [
+                  1,
+                  0.74
+                ]
+              ]
+            },
+            {
+              "vertex": 817,
+              "tail": [
+                0,
+                0,
+                -0.68
+              ],
+              "aperture": [
+                0.082,
+                0.022
+              ],
+              "keys": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  0.26,
+                  0.42
+                ],
+                [
+                  0.58,
+                  0.9
+                ],
+                [
+                  0.78,
+                  1
+                ],
+                [
+                  1,
+                  0.74
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Dorsal projection",
+          "angle": 0,
+          "elevation": 90,
+          "projection": "top",
+          "trace": [
+            "Starboard upper tip",
+            633
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "VECTOR",
+    "name": "Vector",
+    "role": "Thrust-vector spacefighter",
+    "feature": "The two outboard rocket pods tilt in opposite directions for a roll, then align with the center engine for a sustained burn.",
+    "landmarks": [
+      [
+        "Starboard nozzle",
+        [
+          0.54,
+          0,
+          -0.54
+        ]
+      ],
+      [
+        "Engine core",
+        [
+          0,
+          0,
+          -0.895
+        ]
+      ]
+    ],
+    "model": "models/VECTOR.json",
+    "study": {
+      "title": "Vector",
+      "description": "The two outboard rocket pods tilt in opposite directions for a roll, then align with the center engine for a sustained burn.",
+      "control": "Flight sequence",
+      "initial": 0.5,
+      "stops": [
+        [
+          0,
+          "Coast"
+        ],
+        [
+          0.22,
+          "Ignition"
+        ],
+        [
+          0.5,
+          "Roll impulse"
+        ],
+        [
+          0.76,
+          "Pitch impulse"
+        ],
+        [
+          1,
+          "Axial burn"
+        ]
+      ],
+      "views": [
+        {
+          "label": "Flight camera",
+          "angle": 54,
+          "elevation": 36,
+          "trace": [
+            "Starboard nozzle",
+            761
+          ],
+          "lights": [
+            {
+              "vertex": 189,
+              "tail": [
+                0,
+                0,
+                -0.72
+              ],
+              "aperture": [
+                0.08,
+                0.08
+              ],
+              "keys": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.22,
+                  0.3
+                ],
+                [
+                  0.5,
+                  0.35
+                ],
+                [
+                  0.76,
+                  0.46
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "vertex": 405,
+              "tail": {
+                "from": 404,
+                "length": 0.86
+              },
+              "aperture": [
+                0.11,
+                0.11
+              ],
+              "keys": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.22,
+                  0.65
+                ],
+                [
+                  0.5,
+                  1
+                ],
+                [
+                  0.76,
+                  0.95
+                ],
+                [
+                  1,
+                  0.85
+                ]
+              ]
+            },
+            {
+              "vertex": 761,
+              "tail": {
+                "from": 760,
+                "length": 0.86
+              },
+              "aperture": [
+                0.11,
+                0.11
+              ],
+              "keys": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.22,
+                  0.65
+                ],
+                [
+                  0.5,
+                  1
+                ],
+                [
+                  0.76,
+                  0.95
+                ],
+                [
+                  1,
+                  0.85
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Dorsal projection",
+          "angle": 0,
+          "elevation": 90,
+          "projection": "top",
+          "trace": [
+            "Starboard nozzle",
+            761
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "CITADEL",
+    "name": "Citadel",
+    "role": "Fleet command dreadnought",
+    "feature": "The foredeck splits open to reveal the plasma cannon. Its cradle rises, four armored petals unfold and three separated rings rotate around a suspended core.",
+    "landmarks": [
+      [
+        "Bridge glazing",
+        [
+          0.0768,
+          0.321,
+          -1.02214
+        ]
+      ],
+      [
+        "Cannon bay",
+        [
+          0,
+          0.149,
+          0.00386
+        ]
+      ]
+    ],
+    "model": "models/CITADEL.json",
+    "study": {
+      "title": "Citadel",
+      "description": "The foredeck splits open to reveal the plasma cannon. Its cradle rises, four armored petals unfold and three separated rings rotate around a suspended core.",
+      "control": "Cannon deployment",
+      "initial": 1,
+      "stops": [
+        [
+          0,
+          "Sealed"
+        ],
+        [
+          0.27,
+          "Open shutters"
+        ],
+        [
+          0.48,
+          "Raise cradle"
+        ],
+        [
+          0.75,
+          "Extend shroud"
+        ],
+        [
+          1,
+          "Plasma ready"
+        ]
+      ],
+      "views": [
+        {
+          "label": "Fleet camera",
+          "angle": 243,
+          "elevation": 23,
+          "trace": [
+            "Deck shutter",
+            267
+          ],
+          "lights": [
+            {
+              "vertex": 635,
+              "keys": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.7,
+                  0
+                ],
+                [
+                  0.83,
+                  0.16
+                ],
+                [
+                  0.9,
+                  0.26
+                ],
+                [
+                  0.94,
+                  0.21
+                ],
+                [
+                  1,
+                  0.48
+                ]
+              ]
+            },
+            {
+              "vertex": 659,
+              "keys": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.7,
+                  0
+                ],
+                [
+                  0.83,
+                  0.16
+                ],
+                [
+                  0.9,
+                  0.26
+                ],
+                [
+                  0.94,
+                  0.21
+                ],
+                [
+                  1,
+                  0.48
+                ]
+              ]
+            },
+            {
+              "vertex": 683,
+              "keys": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.7,
+                  0
+                ],
+                [
+                  0.83,
+                  0.16
+                ],
+                [
+                  0.9,
+                  0.26
+                ],
+                [
+                  0.94,
+                  0.21
+                ],
+                [
+                  1,
+                  0.48
+                ]
+              ]
+            },
+            {
+              "vertex": 741,
+              "keys": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.7,
+                  0
+                ],
+                [
+                  0.83,
+                  0.16
+                ],
+                [
+                  0.9,
+                  0.55
+                ],
+                [
+                  0.94,
+                  0.33
+                ],
+                [
+                  1,
+                  0.96
+                ]
+              ]
+            },
+            {
+              "vertex": 427,
+              "arcTo": 531,
+              "keys": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.72,
+                  0
+                ],
+                [
+                  0.9,
+                  0.42
+                ],
+                [
+                  1,
+                  0.82
+                ]
+              ]
+            },
+            {
+              "vertex": 451,
+              "arcTo": 555,
+              "keys": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.734,
+                  0
+                ],
+                [
+                  0.9,
+                  0.42
+                ],
+                [
+                  1,
+                  0.82
+                ]
+              ]
+            },
+            {
+              "vertex": 475,
+              "arcTo": 579,
+              "keys": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.748,
+                  0
+                ],
+                [
+                  0.9,
+                  0.42
+                ],
+                [
+                  1,
+                  0.82
+                ]
+              ]
+            },
+            {
+              "vertex": 531,
+              "arcTo": 635,
+              "keys": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.762,
+                  0
+                ],
+                [
+                  0.9,
+                  0.42
+                ],
+                [
+                  1,
+                  0.82
+                ]
+              ]
+            },
+            {
+              "vertex": 555,
+              "arcTo": 659,
+              "keys": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.776,
+                  0
+                ],
+                [
+                  0.9,
+                  0.42
+                ],
+                [
+                  1,
+                  0.82
+                ]
+              ]
+            },
+            {
+              "vertex": 579,
+              "arcTo": 683,
+              "keys": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.79,
+                  0
+                ],
+                [
+                  0.9,
+                  0.42
+                ],
+                [
+                  1,
+                  0.82
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Dorsal projection",
+          "angle": 0,
+          "elevation": 90,
+          "projection": "top",
+          "trace": [
+            "Aperture ring",
+            635
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "IRIS",
+    "name": "Iris",
+    "role": "Solar coronagraph",
+    "feature": "Twelve hinged petals form a starshade. Three struts hold it clear of the telescope.",
+    "landmarks": [
+      [
+        "Starshade petal",
+        [
+          0.425,
+          0.736122,
+          0.58
+        ]
+      ],
+      [
+        "Lens collar",
+        [
+          0.158412,
+          -0.042446,
+          -0.15
+        ]
+      ]
+    ],
+    "model": "models/IRIS.json",
+    "study": {
+      "title": "Starshade deployment",
+      "control": "Deployment",
+      "initial": 1,
+      "description": "Three banks of foil petals unfurl above a second crown. Twin accordion solar wings unfold aft as a segmented mirror advances into focus.",
+      "stops": [
+        [
+          0,
+          "Stowed"
+        ],
+        [
+          0.28,
+          "First light"
+        ],
+        [
+          0.5,
+          "Half-open"
+        ],
+        [
+          0.78,
+          "Crown open"
+        ],
+        [
+          1,
+          "In focus"
+        ]
+      ],
+      "views": [
+        {
+          "label": "12-petal reference",
+          "angle": 148,
+          "trace": [
+            "Petal tip",
+            1355
+          ],
+          "lights": [
+            {
+              "vertex": 1124,
+              "keys": [
+                [
+                  0,
+                  0.07
+                ],
+                [
+                  0.65,
+                  0.12
+                ],
+                [
+                  0.9,
+                  0.48
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "label": "8-petal revision",
+          "angle": 0,
+          "elevation": 90,
+          "projection": "top",
+          "trace": [
+            "Petal tip",
+            1265
+          ],
+          "id": "IRIS-8",
+          "model": "models/IRIS-8.json"
+        }
+      ]
+    }
+  },
+  {
+    "id": "NEEDLE",
+    "name": "Needle",
+    "role": "Long-baseline surveyor",
+    "feature": "A triangular truss holds the return mirror in line with the detector in the aft bay.",
+    "landmarks": [
+      [
+        "Mirror mount",
+        [
+          -0.085817,
+          -0.113262,
+          0.95
+        ]
+      ],
+      [
+        "Detector bay",
+        [
+          0.071,
+          0.224,
+          -0.47
+        ]
+      ]
+    ],
+    "model": "models/NEEDLE.json"
+  },
+  {
+    "id": "YOKE",
+    "name": "Yoke",
+    "role": "Rotating habitat",
+    "feature": "Two pressure drums balance on truss arms. The docking port sits on the common spin axis.",
+    "landmarks": [
+      [
+        "Habitat end cap",
+        [
+          0.675344,
+          -0.054902,
+          0.43
+        ]
+      ],
+      [
+        "Hub bearing",
+        [
+          0.49,
+          -0.101127,
+          -0.073473
+        ]
+      ]
+    ],
+    "model": "models/YOKE.json"
+  },
+  {
+    "id": "CREEL",
+    "name": "Creel",
+    "role": "Cosmic dust collector",
+    "feature": "An eight-sided mesh intake tapers to an aft hopper that feeds two removable sample canisters.",
+    "landmarks": [
+      [
+        "Intake rim",
+        [
+          0.53,
+          0.39,
+          0.69
+        ]
+      ],
+      [
+        "Canister latch",
+        [
+          0.311,
+          0.084,
+          -0.59
+        ]
+      ]
+    ],
+    "model": "models/CREEL.json"
+  }
+]

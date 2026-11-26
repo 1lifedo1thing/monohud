@@ -1,0 +1,202 @@
+[
+  {
+    "id": "swift",
+    "name": "Swift",
+    "role": "High-speed courier",
+    "feature": "Twin fins cant outward above the engine pods. Each wing root channels air into an intake.",
+    "landmarks": [
+      [
+        "Canted tail fin",
+        [
+          0.359,
+          0.3,
+          -0.71
+        ]
+      ],
+      [
+        "Wing root intake",
+        [
+          0.255,
+          0.028,
+          0.075
+        ]
+      ]
+    ],
+    "model": "models/swift.json"
+  },
+  {
+    "id": "caravan",
+    "name": "Caravan",
+    "role": "Cryogenic tanker",
+    "feature": "Valves on three spherical tanks feed a common header. The transfer coupling sits on the port side.",
+    "landmarks": [
+      [
+        "Vapor header",
+        [
+          0.126,
+          0.34,
+          0
+        ]
+      ],
+      [
+        "Transfer coupling",
+        [
+          -0.43,
+          -0.035,
+          0
+        ]
+      ]
+    ],
+    "model": "models/caravan.json"
+  },
+  {
+    "id": "helianthe",
+    "name": "Helianthe",
+    "role": "Solar sailer",
+    "feature": "Stays run from the masthead to four spars. Curved seams trace the sag of each sail panel.",
+    "landmarks": [
+      [
+        "Masthead",
+        [
+          0,
+          0.43,
+          0
+        ]
+      ],
+      [
+        "Spar joint",
+        [
+          1.02,
+          0.11,
+          0.025
+        ]
+      ]
+    ],
+    "model": "models/helianthe.json"
+  },
+  {
+    "id": "meridian",
+    "name": "Meridian",
+    "role": "Orbital passenger liner",
+    "feature": "Eight observation bays circle the rim. A docking port projects from the central axle.",
+    "landmarks": [
+      [
+        "Observation bay",
+        [
+          0.085,
+          0.53,
+          0.16
+        ]
+      ],
+      [
+        "Axial docking port",
+        [
+          -0.44,
+          0.035,
+          0
+        ]
+      ]
+    ],
+    "model": "models/meridian.json"
+  },
+  {
+    "id": "grapple",
+    "name": "Grapple",
+    "role": "Orbital salvage tug",
+    "feature": "Hydraulic cylinders span the elbow joints and drive a curved hook on one side and a flat jaw on the other.",
+    "landmarks": [
+      [
+        "Elbow pivot",
+        [
+          -0.6,
+          0.1,
+          -0.047
+        ]
+      ],
+      [
+        "Flat jaw",
+        [
+          0.433,
+          -0.043,
+          0.89
+        ]
+      ]
+    ],
+    "model": "models/grapple.json"
+  },
+  {
+    "id": "echo",
+    "name": "Echo",
+    "role": "Deep-space relay",
+    "feature": "Ribs support the back of the dish. Two hinged solar panels unfold on each side.",
+    "landmarks": [
+      [
+        "Feed horn",
+        [
+          0,
+          0.477,
+          0.57
+        ]
+      ],
+      [
+        "Solar panel hinge",
+        [
+          0.507,
+          -0.096,
+          -0.54
+        ]
+      ]
+    ],
+    "model": "models/echo.json"
+  },
+  {
+    "id": "cairn",
+    "name": "Cairn",
+    "role": "Vertical lander",
+    "feature": "A ladder reaches the forward hatch. Four telescopic legs end in octagonal footpads.",
+    "landmarks": [
+      [
+        "Forward hatch",
+        [
+          0,
+          0.124,
+          0.355
+        ]
+      ],
+      [
+        "Landing footpad",
+        [
+          0.473,
+          -0.383,
+          -0.473
+        ]
+      ]
+    ],
+    "model": "models/cairn.json"
+  },
+  {
+    "id": "auger",
+    "name": "Auger",
+    "role": "Ice coring vessel",
+    "feature": "A bow chuck holds the twin-helix coring bit. A rack on the hull carries three sample tubes.",
+    "landmarks": [
+      [
+        "Sample tube",
+        [
+          0.128,
+          0.319,
+          -0.51
+        ]
+      ],
+      [
+        "Rotary chuck",
+        [
+          0,
+          0.218,
+          0.055
+        ]
+      ]
+    ],
+    "model": "models/auger.json"
+  }
+]

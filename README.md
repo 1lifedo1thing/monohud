@@ -96,7 +96,8 @@ The demo runs at `http://127.0.0.1:5180`, with a playable bridge screen and a co
 |---|---|
 | `@monohud/tokens` | Design tokens and themes |
 | `@monohud/css` | Plain CSS with no framework dependency |
-| `@monohud/fx` | Zero-dependency engine: WebGL starfield, wireframe 3D, chamfer paths, signal distortion, decode text, waveform, synthesised sound |
+| [`@monohud/hologram`](packages/hologram) | Standalone wireframe renderer, model builders and Hologram Modeler agent skill |
+| `@monohud/fx` | Effects engine: WebGL starfield, wireframe 3D, chamfer paths, signal distortion, decode text, waveform, synthesised sound |
 | `@monohud/react` | React components |
 
 ## Components

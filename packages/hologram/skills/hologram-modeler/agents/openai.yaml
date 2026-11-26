@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hologram Modeler"
+  short_description: "Build and operate articulated wireframe spacecraft"
+  default_prompt: "Use $hologram-modeler to build a deployable wireframe spacecraft. Compare two revisions at the same camera angle in an English Monohud gallery with a shared deployment slider."

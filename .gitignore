@@ -2,5 +2,7 @@ node_modules
 dist
 *.tsbuildinfo
 .DS_Store
+.pnpm-store
 .impeccable/review
 .claude/
+packages/hologram/examples/*/index.html

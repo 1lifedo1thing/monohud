@@ -1,4 +1,5 @@
 import * as React from 'react';
+import * as fx from '@monohud/fx';
 import { distortionScale } from '@monohud/fx';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
@@ -120,6 +121,28 @@ describe('space components', () => {
     );
     expect(screen.getByRole('img', { name: 'Scan' })).toBeInTheDocument();
     expect(container.querySelector('.mh-starfield')).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('repaints a scrubbed hologram immediately when automatic motion is off', () => {
+    const draw = vi.spyOn(fx, 'drawHologram').mockImplementation(() => {});
+    const width = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(240);
+    const context = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+      setTransform() {},
+    } as CanvasRenderingContext2D);
+    try {
+      const view = (time: number) => <MonohudProvider motion="off" distortion={0}>
+        <Hologram model="corvette" label="Scan" fit="contain" time={time} />
+      </MonohudProvider>;
+      const { rerender } = render(view(1000));
+      expect(draw.mock.lastCall?.[3]).toBe(1000);
+      rerender(view(2500));
+      expect(draw.mock.lastCall?.[3]).toBe(2500);
+      expect(draw.mock.lastCall?.[4]).toMatchObject({ age: 1000, fit: 'contain' });
+    } finally {
+      context.mockRestore();
+      width.mockRestore();
+      draw.mockRestore();
+    }
   });
 });
 

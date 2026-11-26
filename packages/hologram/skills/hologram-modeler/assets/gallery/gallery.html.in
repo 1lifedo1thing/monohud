@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Spacecraft Atlas · Monohud</title>
+  <style>GALLERY_CSS</style>
+</head>
+<body data-initial-view="INITIAL_VIEW" data-initial-study="INITIAL_STUDY">
+  <div id="atlas"></div>
+  <script type="application/json" id="fleet-data">FLEET_JSON</script>
+  <script>GALLERY_MODULE</script>
+</body>
+</html>

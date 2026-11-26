@@ -10,6 +10,7 @@ import {
   observeSize,
   wireModel,
   type ModelName,
+  type HologramOptions,
   type Size,
   type Starfield as StarfieldHandle,
   type TacticalContact as DrawnContact,
@@ -18,14 +19,16 @@ import {
 } from '@monohud/fx';
 import { Reticle, type RadarContact } from './hud';
 import { useMonohud } from './provider';
-import { cx } from './utils';
+import { cx, useIsomorphicLayoutEffect } from './utils';
 
 /** Keeps a canvas sized to its box at device resolution and repaints it every frame. */
 function useCanvasPaint(
   ref: React.RefObject<HTMLCanvasElement | null>,
   paint: (context: CanvasRenderingContext2D, size: Size, time: number) => void,
+  controlled = false,
 ) {
   const latest = React.useRef(paint);
+  const redraw = React.useRef<(() => void) | null>(null);
   latest.current = paint;
   const { motion } = useMonohud();
 
@@ -48,12 +51,17 @@ function useCanvasPaint(
     };
     resize(size);
     const stopObserving = observeSize(canvas, resize);
-    const stopTicking = motionLevel(canvas) === 'off' ? undefined : createTicker(canvas, repaint);
+    redraw.current = () => repaint(performance.now());
+    const stopTicking = controlled || motionLevel(canvas) === 'off' ? undefined : createTicker(canvas, repaint);
     return () => {
+      redraw.current = null;
       stopObserving();
       stopTicking?.();
     };
-  }, [ref, motion]);
+  }, [ref, motion, controlled]);
+  useIsomorphicLayoutEffect(() => {
+    if (controlled || motionLevel(ref.current) === 'off') redraw.current?.();
+  });
 }
 
 function useInkColors(ref: React.RefObject<Element | null>) {
@@ -131,25 +139,37 @@ export type HologramProps = Omit<React.ComponentProps<'canvas'>, 'width' | 'heig
   label: string;
   /** 1 is intact. Lower values break up the hull in the danger colour. */
   integrity?: number;
+  /** Display a fully revealed frame at this time in milliseconds, for synchronized or scrubbed views. */
+  time?: number;
+  /** Use contain to keep the projector base entirely inside the canvas. */
+  fit?: HologramOptions['fit'];
+  pitch?: number;
+  progress?: HologramOptions['progress'];
+  projector?: HologramOptions['projector'];
+  exhausts?: HologramOptions['exhausts'];
 };
 
 /** A slowly turning wireframe with a scan plane passing through the hull. */
-export function Hologram({ model, label, integrity = 1, className, ...props }: HologramProps) {
+export function Hologram({ model, label, integrity = 1, time: frameTime, fit, pitch, progress, projector, exhausts, className, ...props }: HologramProps) {
   const ref = React.useRef<HTMLCanvasElement>(null);
   const ink = useInkColors(ref);
   const wire = typeof model === 'string' ? wireModel(model) : model;
   const born = React.useRef({ model: wire, time: 0 });
   useCanvasPaint(ref, (context, size, time) => {
     if (born.current.model !== wire || !born.current.time) born.current = { model: wire, time };
-    const off = motionLevel(ref.current) === 'off';
-    drawHologram(context, size.width, size.height, off ? 0 : time, {
+    const off = frameTime === undefined && motionLevel(ref.current) === 'off';
+    drawHologram(context, size.width, size.height, frameTime ?? (off ? 0 : time), {
       model: wire,
       color: ink.color,
       damageColor: ink.danger,
       integrity,
-      age: off ? 1000 : time - born.current.time,
+      fit, pitch,
+      progress,
+      projector,
+      exhausts,
+      age: frameTime !== undefined || off ? 1000 : time - born.current.time,
     });
-  });
+  }, frameTime !== undefined);
   return <canvas {...props} ref={ref} role="img" aria-label={label} className={cx('mh-hologram', className)} />;
 }
 

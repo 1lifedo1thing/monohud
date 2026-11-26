@@ -1,6 +1,6 @@
 # @monohud/fx
 
-The effects engine behind [Monohud](https://github.com/jshguo-labs/monohud#readme). Framework-free TypeScript with no dependencies. Use it directly to drive the same effects from Vue, Svelte or plain JavaScript.
+The effects engine behind [Monohud](https://github.com/jshguo-labs/monohud#readme). Framework-free TypeScript with wireframe rendering from `@monohud/hologram`. Use it directly to drive the same effects from Vue, Svelte or plain JavaScript.
 
 ## Install
 
